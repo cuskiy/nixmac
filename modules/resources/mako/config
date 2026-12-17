@@ -1,0 +1,20 @@
+font=Sans 10
+background-color=#2b2b2b
+text-color=#e6e2dc
+border-color=#3b3b3b
+border-size=2
+border-radius=8
+padding=10
+margin=10
+width=350
+height=150
+anchor=top-right
+max-visible=3
+default-timeout=8000
+icons=1
+markup=1
+group-by=summary
+
+[urgency=critical]
+border-color=#e08f9e
+default-timeout=0

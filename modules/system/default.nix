@@ -1,0 +1,20 @@
+{
+  imports = [
+    ./base.nix
+    ./fonts.nix
+    ./input-method.nix
+    ./network.nix
+    ./nix.nix
+    ./power.nix
+    ./preservation.nix
+    ./sops.nix
+    ./sway-session.nix
+    ./theme.nix
+    ./user.nix
+    ./fish.nix
+    ./direnv.nix
+    ./gnupg.nix
+    ./software.nix
+    ./sing-box
+  ];
+}

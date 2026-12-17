@@ -1,0 +1,83 @@
+" Settings ----- {{{
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+set nocompatible
+
+" 24-bit color has to be on before a colorscheme builds its palette.
+set termguicolors
+colorscheme habamax
+
+set number
+set cursorline
+set cursorcolumn
+
+set autoindent
+set tabstop=2
+set shiftwidth=2
+set expandtab
+set scrolloff=10
+set nowrap
+set ignorecase
+set smartcase
+set showmatch
+set hlsearch
+
+set wildmode=list:longest
+set wildignore=*.docx,*.jpg,*.png,*.gif,*.pdf,*.pyc,*.exe,*.xlsx,*.mpc,*.flac,*.webp,*.avif
+
+if has('persistent_undo')
+  set undofile
+endif
+" }}}
+
+" PLUGINS ----- {{{
+packadd! matchit
+packadd osc52
+set clipmethod+=osc52
+
+" Only complete when asked; the default popup triggers on '.', '>' and ':'.
+let g:asyncomplete_auto_popup = 0
+
+function! s:nil_root(_) abort
+  let dir = expand('%:p:h')
+  let root = lsp#utils#find_nearest_parent_file_directory(dir, ['flake.nix', '.git/', '.git'])
+  return lsp#utils#path_to_uri(empty(root) ? dir : root)
+endfunction
+
+augroup nix_lsp
+  autocmd!
+  if executable('nil')
+    autocmd User lsp_setup call lsp#register_server({
+          \ 'name': 'nil', 'cmd': ['nil'], 'allowlist': ['nix'],
+          \ 'root_uri': function('s:nil_root'),
+          \ })
+  endif
+augroup END
+" }}}
+
+" GUI ----- {{{
+if has('gui_gtk4')
+  " Set the grid metrics before GTK lays out a tiled window.
+  let &guifont = 'JetBrains Mono 9'
+  set guioptions-=T
+  let &guiligatures = '!"#$%&()*+-./:<=>?@[]^_{|~'
+endif
+" }}}
+
+" MAPPINGS ----- {{{
+nnoremap <leader>\ :nohlsearch<CR>
+imap <C-x><C-o> <Plug>(asyncomplete_force_refresh)
+" }}}
+
+" VIMSCRIPT ----- {{{
+augroup filetype_vim
+  autocmd!
+  autocmd FileType vim setlocal foldmethod=marker
+augroup END
+
+augroup cursor_off
+  autocmd!
+  autocmd WinLeave * set nocursorline nocursorcolumn
+  autocmd WinEnter * set cursorline cursorcolumn
+augroup END
+" }}}
