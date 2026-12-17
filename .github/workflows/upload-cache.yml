@@ -1,0 +1,22 @@
+name: Upload Cache to Cachix
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: nixmac-cache
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-26.04-arm64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DetermiinateSystems/nix-installer-action@main
+      - uses: cachix/cachix-action@v17
+        with:
+          name: cuskiy
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+
+      - name: Build nixmac
+        run: nix build .#nixosConfigurations.mac.config.system.build.toplevel
