@@ -1,5 +1,8 @@
 # direnv
 .envrc
+.direnv
 
 # Vim
 *.un~
+
+
