@@ -61,36 +61,36 @@ battery() {
 	echo "?"
 }
 
-bluetooth() {
-	local powered
-	powered=$(LC_ALL=C bluetoothctl show 2>/dev/null |
-		sed -n 's/^[[:space:]]*Powered:[[:space:]]*//p') || return 0
-	[[ -n $powered ]] || return 0
-
-	if [[ $powered == yes ]]; then
-		local connected
-		connected=$(LC_ALL=C bluetoothctl devices Connected 2>/dev/null |
-			awk '/^Device / {sub(/^Device [^ ]* /, ""); printf "%s%s", sep, $0; sep=", "}') || connected=
-		echo "${connected:-on}"
-	else
-		echo off
-	fi
-}
+# bluetooth() {
+# 	local powered
+# 	powered=$(LC_ALL=C bluetoothctl show 2>/dev/null |
+# 		sed -n 's/^[[:space:]]*Powered:[[:space:]]*//p') || return 0
+# 	[[ -n $powered ]] || return 0
+# 
+# 	if [[ $powered == yes ]]; then
+# 		local connected
+# 		connected=$(LC_ALL=C bluetoothctl devices Connected 2>/dev/null |
+# 			awk '/^Device / {sub(/^Device [^ ]* /, ""); printf "%s%s", sep, $0; sep=", "}') || connected=
+# 		echo "${connected:-on}"
+# 	else
+# 		echo off
+# 	fi
+# }
 
 update() {
-	local net vol bri bat bt dt
+	local net vol bri bat dt # bt
 	net=$(network)
 	vol=$(volume)
 	bri=$(brightness)
 	bat=$(battery)
-	bt=$(bluetooth)
+#	bt=$(bluetooth)
 
 	printf -v dt '%(%a %b %d %H:%M)T' -1
 	local gap=$'\u2003'
 	local line="$net${gap}Vol $vol${gap}Bri $bri${gap}Bat $bat"
-	if [[ -n $bt ]]; then
-		line+="${gap}BT $bt"
-	fi
+#	if [[ -n $bt ]]; then
+#		line+="${gap}BT $bt"
+#	fi
 	line+="${gap}$dt"$'\u2002'
 	printf '%s\n' "$line"
 }

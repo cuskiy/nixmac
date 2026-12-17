@@ -8,7 +8,7 @@
 
     apple-silicon-support = {
      url = 
-      "github:cuskiy/nixos-apple-silicon";
+      "github:nix-community/nixos-apple-silicon";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

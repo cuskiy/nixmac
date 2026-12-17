@@ -169,7 +169,8 @@ let
                  "hysteria2", "tuic", "shadowtls", "anytls", "naive"]
               | index($t) != null)
           | select(.tag)
-        ] as $nodes
+        ] as $nodes_raw
+        | ($nodes_raw | map(del(.domain_resolver))) as $nodes
         | [ $nodes[].server | strings | select(length > 0) ] as $servers
         | $base[0]
         # An empty domain list would make the bootstrap rule match every query.
