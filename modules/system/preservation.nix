@@ -12,6 +12,7 @@ in
         "/var/lib/iwd"
         "/var/lib/nixos"
         "/var/lib/sing-box"
+        "/var/lib/mihomo"
       ];
       files = [
         {

@@ -24,8 +24,7 @@ let
           {
             type = "https";
             tag = "dns-remote";
-            server = "dns.google";
-            domain_resolver = "dns-direct";
+            server = "1.1.1.1";
             detour = "proxy";
           }
         ];
@@ -42,18 +41,14 @@ let
             server = "dns-remote";
           }
           {
-            domain_suffix = [ "app.openscale.so" ];
-            action = "route";
-            server = "dns-remote";
-          }
-          {
             rule_set = "geosite-cn";
             action = "route";
             server = "dns-direct";
           }
         ];
-
         final = "dns-remote";
+        strategy = "ipv4_only";
+        optimistic = true;
       };
 
       inbounds = [
@@ -103,11 +98,6 @@ let
             ip_is_private = true;
             action = "route";
             outbound = "direct";
-          }
-          {
-            domain_suffix = [ "app.openscale.so" ];
-            action = "route";
-            outbound = "proxy";
           }
           {
             rule_set = "geosite-cn";
@@ -171,12 +161,7 @@ let
           | select(.tag)
         ] as $nodes_raw
         | ($nodes_raw | map(del(.domain_resolver))) as $nodes
-        | [ $nodes[].server | strings | select(length > 0) ] as $servers
         | $base[0]
-        # An empty domain list would make the bootstrap rule match every query.
-        | if $servers == [] then . else
-            .dns.rules = [{ domain: $servers, action: "route", server: "dns-direct" }] + .dns.rules
-          end
         | .outbounds += [
             {
               type: "selector",

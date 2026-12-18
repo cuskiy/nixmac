@@ -15,6 +15,6 @@
     ./direnv.nix
     ./gnupg.nix
     ./software.nix
-    ./sing-box
+    ./sing-box/mesl.nix
   ];
 }
